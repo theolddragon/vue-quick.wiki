@@ -102,5 +102,98 @@
 
 
 
+# ES2018
 
+## Object rest, spread
+
+- 객체를 해체할 수 있음
+
+- rest
+    + 선택되지 않은 나머지 속성들을 모아주는 기능
+    + rest를 할 때 값은 복사하고, 객체는 참조
+```
+const { a, ...rest } = { a: 1, b: 2, c: 3 };
+console.log(rest); // { b: 2, c: 3}
+const { d, g, ...rest2 } = { d: 4, e: { f: 6 }, g: 7, h: 8 }
+console.log(rest2); // { e: { f: 6 }, h: 8 } ( { f: 6 }은 복사가 아니라 참조)
+
+- spread
+    + Object.assign과 비슷한 기능, 하나 이상의 소스 개체에서 대상 개체로 값을 복사
+    + 값은 복사하고, 객체는 참조
+    + 만약 같은 속성명이 있다면 뒤의 것이 앞의 것을 덮어씌움
+```
+const obj = { a: 1, b: 2, c: 3 };
+const spread = {
+  a: 3,
+  d: 4,
+  ...obj,
+};
+console.log(spread); // { a: 1, b: 2, c: 3, d: 4 } (a: 3이 덮어씌워짐)
+const spread2 = {
+  a: 2,
+  c: 4,
+  ...obj,
+  a: 3,
+  b: 5,
+};
+console.log(spread2)
+
+
+## Promise finally
+
+- Promise 성공, 실패 여부와 상관없이 무조건 실행되는 메서드
+- finally에서 return하는 프로미스는 resolve 값은 바꿀 수 없고, reject 값만 바꿀 수 있음
+'''
+Promise.resolve('hello')
+  .then((msg) => Promise.resolve(msg))
+  .finally(() => console.log('finally!'))
+  .then((msg) => console.log(msg)); // 콘솔에 finally와 hello가 찍힘
+
+
+## Async iteration
+
+- async 문법을 생성기랑 for of 문에서 사용 가능
+```
+async function* gen() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+const itr = gen();
+itr.next().then((it) => {
+  console.log(it.value); // 1
+});
+
+```
+(async() => {
+  const promises = ['1000', '2000', '3000'].map((timer) => (
+    new Promise((res, rej) => {
+      setTimeout(() => res(timer), timer);
+    })
+  ));
+  for await (const result of promises) {
+    console.log(result);
+  }
+})();
+
+
+## 정규표현식 강화
+
+- s 플래그가 추가되어 .(점)의 기능이 강화, \n도 매칭
+```
+/zero.cho/s.test('zero\ncho') // true
+/zero.cho/.test('zero\ncho') // false
+
+- lookbehind가 생김
+    + 특정 문자열 뒤의 문자열을 찾는 기능(이전까지는 특정 문자열 앞의 문자열만 찾을 수 있었음)
+    + 이를 위해 ?>=와 ?>! 심볼이 추가
+
+- 캡쳐링 그룹에 이름을 정해줄 수 있음
+    + 캡쳐링 그룹 : 정규 표현식에서 괄호로 묶어준 것들
+```
+const result = /(?<babo>바보)(?<name>제로초)/.exec('바보제로초');
+result.groups.babo; // 바보
+result.groups.name; // 제로초
+result.groups[1]; // 바보
+result.groups[2]; // 제로초
 
