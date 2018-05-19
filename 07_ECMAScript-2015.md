@@ -116,6 +116,7 @@ const { a, ...rest } = { a: 1, b: 2, c: 3 };
 console.log(rest); // { b: 2, c: 3}
 const { d, g, ...rest2 } = { d: 4, e: { f: 6 }, g: 7, h: 8 }
 console.log(rest2); // { e: { f: 6 }, h: 8 } ( { f: 6 }은 복사가 아니라 참조)
+```
 
 - spread
     + Object.assign과 비슷한 기능, 하나 이상의 소스 개체에서 대상 개체로 값을 복사
@@ -137,6 +138,7 @@ const spread2 = {
   b: 5,
 };
 console.log(spread2)
+```
 
 
 ## Promise finally
@@ -148,6 +150,7 @@ Promise.resolve('hello')
   .then((msg) => Promise.resolve(msg))
   .finally(() => console.log('finally!'))
   .then((msg) => console.log(msg)); // 콘솔에 finally와 hello가 찍힘
+```
 
 
 ## Async iteration
@@ -163,6 +166,7 @@ const itr = gen();
 itr.next().then((it) => {
   console.log(it.value); // 1
 });
+```
 
 ```
 (async() => {
@@ -175,6 +179,7 @@ itr.next().then((it) => {
     console.log(result);
   }
 })();
+```
 
 
 ## 정규표현식 강화
@@ -183,6 +188,7 @@ itr.next().then((it) => {
 ```
 /zero.cho/s.test('zero\ncho') // true
 /zero.cho/.test('zero\ncho') // false
+```
 
 - lookbehind가 생김
     + 특정 문자열 뒤의 문자열을 찾는 기능(이전까지는 특정 문자열 앞의 문자열만 찾을 수 있었음)
@@ -196,4 +202,4 @@ result.groups.babo; // 바보
 result.groups.name; // 제로초
 result.groups[1]; // 바보
 result.groups[2]; // 제로초
-
+```
