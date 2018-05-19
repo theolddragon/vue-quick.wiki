@@ -145,7 +145,7 @@ console.log(spread2)
 
 - Promise 성공, 실패 여부와 상관없이 무조건 실행되는 메서드
 - finally에서 return하는 프로미스는 resolve 값은 바꿀 수 없고, reject 값만 바꿀 수 있음
-'''
+```
 Promise.resolve('hello')
   .then((msg) => Promise.resolve(msg))
   .finally(() => console.log('finally!'))
