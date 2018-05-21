@@ -1,0 +1,73 @@
+
+# MVVM 모델
+
+- 구성
+    + Model : 데이터를 가지고 있는 객체(도메인 특화 데이터)
+    + ViewModel : 상태와 연산
+    + View : 유저 인터페이스
+- Model을 변경하면 ViewModel 객체를 통해 HTML DOM이 즉시 변경됨
+
+- {{}} : 콧수염 표현식(Mustache Expression), 보간법(Interpolation, 문자열을 덧붙인다는 의미)
+  
+
+
+# 기본 디렉티브
+
+## v-text, v-html
+
+- v-text 
+    + innerText 속성 : 각각의 속성 값을 설정하거나 읽어낼 때 HTML 인코딩과 디코딩을 하는 속성으로 화면에 태그 문자열이 그대로 나타남
+  
+- v-html
+    + innerHTML 속성 : HTML 인코딩, 디코딩을 수행하지 않음. 태그 문자열을 파싱하여 화면에 나타냄
+    + XSS(Cross Site Scripting) 공격 등에 취약함
+
+- 단방향 디렉티브 : HTML 요소에서 값을 변경하더라도 모델 객체의 값이 바뀌지 않음
+
+## v-bind
+
+- 요소(Element)의 콘텐츠 영역(시작 태그와 종료 태그 사이의 영역)을 설정하는 것이 아닌 요소 객체들의 속성들을 바인딩하기 위해 사용
+- `v-bind:src`에서 `v-bind`를 생략하고 `:src`와 같이 작성할 수 있음
+
+- 단방향 디렉티브
+
+## v-model
+
+- 양방향 데이터 바인딩
+    + 여러 개의 아이템을 선택할 수 있는 객체인 경우 모델 객체의 배열 객체와 연결됨(checkbox, select multiple)
+    + 단일 아이템만을 선택할 수 있는 경우는 모델 객체의 단일 값과 연결됨(radio, select)
+
+
+## v-show, v-if, v-else, v-else-if
+
+- v-if 
+    + Vue 객체의 data 속성 값에 따라 렌더링 여부를 결정할 수 있는 기능
+
+- v-show
+    + HTML 요소를 렌더링 한 수에 display 스타일 속성으로 화면에 보여줄지 여부를 결정함
+
+
+
+# 반복 렌더링 디렉티브
+
+## v-for
+
+- javascript의 for문과 유사
+`<tr v-for="contact in contacts">`
+`<tr v-for="(contact, index) in contacts">`
+
+- 객체인 경우 키를 이용해 값에 접근하는 해시맵(HashMap) 구조이기 때문에 Key, Value 값을 얻어낼 수 있는 구조를 사용
+`<option v-for="(val, key)" in regions" v-bind:value="key">{{val}}</option>`
+`<option v-for="(val, key, index)" in regions" v-bind:value="key">{{val}}</option>`
+
+- v-for 디렉티브와 v-if 디렉티브를 함께 사용 가능
+`<tr v-for="(contact, index) in contacts" v-if="contact.address.indexOf('서울') > -1">`
+    + v-for 디렉티브가 먼저 수행되고 v-if 디렉티브가 적용됨
+
+- 여러 요소의 그룹을 반복 렌더링하는 경우네는 <template> 태크를 사용
+    + <template> - 요소들을 그룹으로 묶을 때 사용, 렌더링 내용에는 포함되지 않음
+
+- key 특성(Attribute)
+    + DOM 요소를 추적하여 DOM 요소의 위치를 직접 변경하고자 하는 경우에 사용
+    + v-bind 디렉티브를 이용해 key 특성에 고유한 값을 부여함
+`<tr :key="contact.no">`
