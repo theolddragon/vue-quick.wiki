@@ -35,11 +35,11 @@
     + 역할은 표현식의 값이 변경될 때 사이드-이펙트를 반응적으로 DOM에 적용하는 것
 
 - 일부 디렉티브는 콜론으로 표시되는 “전달인자”를 사용
-`<a v-bind:href="url"> ... </a>`
-`<a v-on:click="doSomething"> ... </a>`
+<br/>`<a v-bind:href="url"> ... </a>`
+<br/>`<a v-on:click="doSomething"> ... </a>`
 
 - 수식어는 점으로 표시되는 특수 접미사로, 디렉티브를 특별한 방법으로 바인딩 해야 함을 나타냄
-`<form v-on:submit.prevent="onSubmit"> ... </form>`
+<br/>`<form v-on:submit.prevent="onSubmit"> ... </form>`
 
 ## v-text, v-html
 
