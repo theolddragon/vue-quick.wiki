@@ -7,15 +7,37 @@
     + View : 유저 인터페이스
 - Model을 변경하면 ViewModel 객체를 통해 HTML DOM이 즉시 변경됨
 
-- {{}} : 콧수염 표현식(Mustache Expression), 보간법(Interpolation, 문자열을 덧붙인다는 의미)
+- {{}} 
+    + 콧수염 표현식(Mustache Expression), 보간법(Interpolation, 문자열을 덧붙인다는 의미)
+    + Vue.js는 모든 데이터 바인딩 내에서 JavaScript 표현식의 모든 기능을 지원
+`{{ number + 1 }}`
+`{{ ok ? 'YES' : 'NO' }}`
+`{{ message.split('').reverse().join('') }}`
+`<div v-bind:id="'list-' + id"></div>`
+        = 각 바인딩에 하나의 단일 표현식 만 포함
+```
+<!-- 아래는 구문입니다, 표현식이 아닙니다. -->
+{{ var a = 1 }}
+
+<!-- 조건문은 작동하지 않습니다. 삼항 연산자를 사용해야 합니다. -->
+{{ if (ok) { return message } }}
+```
+        = 템플릿 표현식은 샌드박스 처리되며 Math와 Date 같은 전역으로 사용 가능
   
 
 
 # 기본 디렉티브
 
 - `v-` 접두사가 있는 특수 속성
-- 속성 값은 단일 JavaScript 표현식(v-for는 예외) 
-- 역할은 표현식의 값이 변경될 때 사이드-이펙트를 반응적으로 DOM에 적용하는 것
+    + 속성 값은 단일 JavaScript 표현식(v-for는 예외) 
+    + 역할은 표현식의 값이 변경될 때 사이드-이펙트를 반응적으로 DOM에 적용하는 것
+
+- 일부 디렉티브는 콜론으로 표시되는 “전달인자”를 사용
+`<a v-bind:href="url"> ... </a>`
+`<a v-on:click="doSomething"> ... </a>`
+
+- 수식어는 점으로 표시되는 특수 접미사로, 디렉티브를 특별한 방법으로 바인딩 해야 함을 나타냄
+`<form v-on:submit.prevent="onSubmit"> ... </form>`
 
 ## v-text, v-html
 
@@ -91,5 +113,7 @@
 # 계산형 속성(Computed Property)
 
 - Vue 객체를 만들 때 couputed라는 속성과 함께 함수를 등록해두면 마치 속성처럼 이용할 수 있음
+
+- 메소드와의 차이점은 종속성에 따라 캐시된다는 것, 메소드 호출은 재 렌더링 할 때마다 항상 메소드를 호출
 
 
