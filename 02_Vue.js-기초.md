@@ -10,11 +10,12 @@
 - {{}} 
     + 콧수염 표현식(Mustache Expression), 보간법(Interpolation, 문자열을 덧붙인다는 의미)
     + Vue.js는 모든 데이터 바인딩 내에서 JavaScript 표현식의 모든 기능을 지원
-`{{ number + 1 }}`
-`{{ ok ? 'YES' : 'NO' }}`
-`{{ message.split('').reverse().join('') }}`
-`<div v-bind:id="'list-' + id"></div>`
+<br/>`{{ number + 1 }}`
+<br/>`{{ ok ? 'YES' : 'NO' }}`
+<br/>`{{ message.split('').reverse().join('') }}`
+<br/>`<div v-bind:id="'list-' + id"></div>`<br/>
         = 각 바인딩에 하나의 단일 표현식 만 포함
+        = 템플릿 표현식은 샌드박스 처리되며 Math와 Date 같은 전역으로 사용 가능
 ```
 <!-- 아래는 구문입니다, 표현식이 아닙니다. -->
 {{ var a = 1 }}
@@ -22,7 +23,8 @@
 <!-- 조건문은 작동하지 않습니다. 삼항 연산자를 사용해야 합니다. -->
 {{ if (ok) { return message } }}
 ```
-        = 템플릿 표현식은 샌드박스 처리되며 Math와 Date 같은 전역으로 사용 가능
+
+
   
 
 
