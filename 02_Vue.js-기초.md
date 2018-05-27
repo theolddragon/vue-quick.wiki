@@ -82,15 +82,15 @@
 ## v-for
 
 - javascript의 for문과 유사
-`<tr v-for="contact in contacts">`
-`<tr v-for="(contact, index) in contacts">`
+<br/>`<tr v-for="contact in contacts">`
+<br/>`<tr v-for="(contact, index) in contacts">`
 
 - 객체인 경우 키를 이용해 값에 접근하는 해시맵(HashMap) 구조이기 때문에 Key, Value 값을 얻어낼 수 있는 구조를 사용
-`<option v-for="(val, key)" in regions" v-bind:value="key">{{val}}</option>`
-`<option v-for="(val, key, index)" in regions" v-bind:value="key">{{val}}</option>`
+<br/>`<option v-for="(val, key)" in regions" v-bind:value="key">{{val}}</option>`
+<br/>`<option v-for="(val, key, index)" in regions" v-bind:value="key">{{val}}</option>`
 
 - v-for 디렉티브와 v-if 디렉티브를 함께 사용 가능
-`<tr v-for="(contact, index) in contacts" v-if="contact.address.indexOf('서울') > -1">`
+<br/>`<tr v-for="(contact, index) in contacts" v-if="contact.address.indexOf('서울') > -1">`
     + v-for 디렉티브가 먼저 수행되고 v-if 디렉티브가 적용됨
 
 - 여러 요소의 그룹을 반복 렌더링하는 경우네는 <template> 태크를 사용
@@ -99,7 +99,7 @@
 - key 특성(Attribute)
     + DOM 요소를 추적하여 DOM 요소의 위치를 직접 변경하고자 하는 경우에 사용
     + v-bind 디렉티브를 이용해 key 특성에 고유한 값을 부여함
-`<tr :key="contact.no">`
+<br/>`<tr :key="contact.no">`
 
 
 
