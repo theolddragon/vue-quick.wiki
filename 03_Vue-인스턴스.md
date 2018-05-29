@@ -63,3 +63,20 @@
 
   
 
+# Vue 인스턴스 라이프 사이클
+
+<table>
+    <thead>
+        <tr><th><b>라이프 사이클 훅</b></th><th><b>설명</b></th></tr>
+    </thead>
+    <tbody>
+        <tr><td>beforCreate</td><td>Vue 인스턴스가 생성되고 데이터에 대한 관찰 기능 및 이벤트 감시자 설정 전에 호출됨</td></tr>
+        <tr><td>created</td><td>Vue 인스턴스가 생성된 후에 데이터에 대한 관찰 기능, 계산형 속성, 메서드, 감시자 설정이 완료된 후에 호출됨</td></tr>
+        <tr><td>beforeMount</td><td>마운트가 시작되기 전에 호출됨</td></tr>
+        <tr><td>mounted</td><td>el에 Vue 인스턴스의 데이터가 마운트된 후에 호출됨</td></tr>
+        <tr><td>beforeUpdate</td><td>가상 DOM이 렌더링, 패치되기 전에 데이터가 변경될 때 호출됨. 이 훅에서 추가적인 상태 변경을 수행할 수 있음. 하지만 추가로 다시 렌더링하지는 않음</td></tr>
+        <tr><td>updated</td><td>데이터의 변경으로 가상 DOM이 다시 렌더링되고 패치된 후에 호출됨. 이 훅이 호출되었을 때는 이미 컴포넌트의 DOM이 업데이트된 상태. 그래서 DOM에 종속성이 있는 연산을 이 단계에서 수행할 수 있음</td></tr>
+        <tr><td>beforeDestroy</td><td>Vue 인스턴스가 제거되기 전에 호출됨</td></tr>
+        <tr><td>destroyed</td><td>Vue 인스턴스가 제거된 후에 호출됨. 이 훅이 호출될 때는 Vue 인스턴스의 모든 디렉티브의 바인딩이 해제되고, 이벤트 연결도 모두 제거됨</td></tr>
+    </tbody>
+</table>
