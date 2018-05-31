@@ -166,7 +166,44 @@
 
 
 
+# Vue.js 설치
 
+## 독립 실행 버전
+
+### vuejs.org에서 다운로드
+
+* 개발용 버전 http://vuejs.org/js/vue.js
+
+* 배포용 버전 http://vuejs.org/js/vue.min.js
+
+
+### CDN에서 가져오기
+
+* jsdelivr https://cdn.jsdelivr.net/vue/2.1.10/vue.min.js
+
+* cdnjs https://cdnjs.cloudflare.com/ajax/libs/vue/2.1.10/vue.min.js
+
+
+
+## NPM 사용
+
+* Vue.js를 사용해 대규모 앱을 제작할 때 권장되는 설치 방법<br/>
+  [Webpack](http://webpack.github.io) 또는 [browserify](http://browserify.org) 같은 CommonJS 모듈 번들러와 잘 어울림
+
+* 최신 안정 버전<br/>
+  `npm install vue`
+
+* 최신 안정 버전 + CSP를 준수하는 버전<br/>
+  `npm install vue@csp`
+
+* 개발 빌드(깃허브에서 직접 설치)<br/>
+  `npm install vuejs/vue#dev`
+
+
+## Bower 사용
+
+* 최신 안정 버전<br/>
+  `bower install vue`
 
 
 
