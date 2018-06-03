@@ -81,4 +81,4 @@
     </tbody>
 </table>
 
-![](https://drive.google.com/open?id=1oLzj_y5-UWCczHAbjV2r_GBQWj1lRpsK)
+[컴포넌트 라이프 사이클 Flow Chart](https://drive.google.com/open?id=1oLzj_y5-UWCczHAbjV2r_GBQWj1lRpsK)
