@@ -80,3 +80,5 @@
         <tr><td>destroyed</td><td>Vue 인스턴스가 제거된 후에 호출됨. 이 훅이 호출될 때는 Vue 인스턴스의 모든 디렉티브의 바인딩이 해제되고, 이벤트 연결도 모두 제거됨</td></tr>
     </tbody>
 </table>
+
+![](https://drive.google.com/open?id=1oLzj_y5-UWCczHAbjV2r_GBQWj1lRpsK)
